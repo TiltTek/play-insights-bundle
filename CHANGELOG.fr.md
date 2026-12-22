@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e3b2c2396951b9e7e7b6e2047c476c8db1121e8e73f43b5355e286a7a59a4eb5 -->
+<!-- phil-dev source-sha256=bb3f514352f7beae334c1e7be067d0cbf538804139ae06ec271c42b913249118 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `tilttek/play-insights-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.1-alpha - 2026-12-22
+
+### Corrigé
+
+- Le dernier jour d'une période est juste autour d'un changement d'heure, quand l'horloge est dans un fuseau qui en a
+  un : l'écart était d'une heure.
+
+### Sécurité
+
+- Exige `phil/reporting-bundle` 0.4.4-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.0-alpha - 2026-12-18
 
