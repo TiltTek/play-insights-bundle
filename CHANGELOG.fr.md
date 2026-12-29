@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6fb7c3353f423aa75fd9f98abb693661caaf5c8fbe4a45b796ceec23ab1affe8 -->
+<!-- phil-dev source-sha256=b76664336e3b1671da19daf3a297e11812ad074422ba74646d95f0782daa9cd9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `tilttek/play-insights-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les identifiants et les codes à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis la
+0.1](doc/fr/installation.md#mise-à-niveau-depuis-la-01). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, deux quêtes, badges, pistes ou étapes dont les codes diffèrent par la casse, `Chess` et `chess`,
+  ne partagent plus un seul compte : les tables prenaient la collation par défaut du serveur, qui ignore la casse et
+  les accents. `PlayInsightsTables::configure()` prend la plateforme de la connexion, que l'écouteur de schéma donne.
 
 ## 0.1.2-alpha - 2026-12-26
 
